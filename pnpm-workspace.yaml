@@ -41,7 +41,7 @@ minimumReleaseAgeExclude:
   - payload@3.93.0
 
 overrides:
-  dompurify: 3.4.17
+  dompurify: 3.5.1
   fast-uri: 3.1.9
   'stripe@18.5.0>qs': 6.16.1
   # Lexical's HTML conversion needs DOM APIs, not remote iframe/CSS loading.
