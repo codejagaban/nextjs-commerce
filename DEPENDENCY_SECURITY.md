@@ -1,10 +1,46 @@
 # Dependency security
 
-Reviewed on 2026-11-04. Run `pnpm audit --prod` for the deployable dependency
+Reviewed on 2026-12-21. Run `pnpm audit --prod` for the deployable dependency
 tree and `pnpm audit` for the entire development environment. The production
 audit remains a required CI gate. Raw `pnpm audit --prod` continues to report every finding.
 
-## Owner-approved temporary exception
+## Current release status
+
+The production audit reported **8 new findings: 1 critical, 4 high, and 3
+moderate**. The updates below reduce that to **zero production findings**, so
+`pnpm audit --prod` and `pnpm audit:production` both exit successfully with no
+accepted exceptions.
+
+| Dependency | Previous | Updated |
+| --- | --- | --- |
+| cross-spawn, through cross-env | 7.0.6 | 7.1.2 |
+| ws, through Payload | 8.21.3 | 8.23.4 |
+| DOMPurify, through Monaco in the Payload admin | 3.4.17 | 3.5.1 |
+| semver 7, through Sharp | 7.8.5 | 7.8.6 |
+| semver 6, through Babel | 6.3.1 | 6.3.2 |
+
+cross-spawn, ws, and semver are lockfile updates inside the ranges their
+dependents already declare. DOMPurify stays a workspace override because Monaco
+pins an older release.
+
+The deepmerge exception below **expired on 2026-12-04** and is no longer in use:
+GHSA-gcqx-w48m-w2h4 is absent from the current audit report while deepmerge
+remains at 4.3.1. The policy code is unchanged, so any reappearance blocks the
+release until the owner makes a new decision.
+
+The **full development audit reports 22 findings** (1 critical, 9 high, 11
+moderate, 1 low) in Vite, Zod, parse5, and the development copies of Undici and
+Happy DOM. They are absent from the production dependency tree and are not
+addressed by this update.
+
+Frozen-lockfile installation, the audit policy tests, typechecking, 49 unit
+tests, the migration round trip, 33 integration tests, and the production build
+passed locally. Lint has zero errors and 110 existing warnings. The browser
+suite was not run locally and is left to the pull-request release checks.
+
+## Historical review: 2026-11-04
+
+### Owner-approved temporary exception (expired)
 
 Approved by the project owner on 2026-11-04 for **GHSA-gcqx-w48m-w2h4 only**, in
 **deepmerge 4.3.1** through Payload. This accepts the residual low-severity risk
@@ -22,7 +58,7 @@ Review the upstream advisory during dependency upgrades and before expiry.
 Once a compatible patch is available, upgrade and remove the policy exception.
 Expiry requires a new owner decision if a fix remains unavailable.
 
-## Current release status
+### Release status at that review
 
 The fresh production audit reported **23 findings: 3 critical, 8 high, 8 moderate,
 and 4 low**. The updates below reduce that to **one low-severity finding**, with
